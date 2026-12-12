@@ -242,8 +242,12 @@ func sort_data(data : Array, sort_mode : Dictionary) -> Array:
 		if rule.type == "group" and bool(rule.get("reverse",false)):
 			for item in group_map.keys():
 				new_groups[group_map[item]].reverse()
+		if bool(rule.get("reverse_groups",false)):
+			new_groups.reverse()
 		if bool(rule.get("reverse_after",false)):
 			new_groups.reverse()
+			for group in new_groups:
+				group.reverse()
 		groups = new_groups
 	return flatten(groups)
 
